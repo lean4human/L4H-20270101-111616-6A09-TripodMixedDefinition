@@ -9,5 +9,34 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20270101-111616-6A09-TripodMixedDefinition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d37cfe944303ea5ed70dfbc7d29a7e80ef69cff6f19dbea65c5044d37e768f77",
+      "source": {
+        "revision": "e8f28d0c3ae07556ba80d444ae430b083029e5eb",
+        "path": "README.md",
+        "sha256": "96abeef07d9edcea80b44266b7980794f13c329c24e59472cafa5ac66613c74c",
+        "authors": [
+          "George E. Andrews",
+          "Mohamed El Bachraoui"
+        ],
+        "locator": "Section 3, page 9, equation (3.6)",
+        "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each choice of signs, the coefficients of the mixed-center signed tripod series are well defined by equation (3.6), independently of the truncation above each degree.",
+          "title": "The mixed-center signed tripod series",
+          "value": "Verify the finite representation used by the coefficient statements in this signed family."
+        },
+        "zh": {
+          "statement": "对每组符号，公式（3.6）定义了混合中心带符号三叉分拆级数的系数。结果与该次数之后的截断位置无关。",
+          "title": "混合中心带符号三叉分拆级数",
+          "value": "核验该带符号级数的逐项定义及其有限表示。"
+        }
+      }
+    }
+  }
 }
