@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$W_{a,b,c}(q)=\\sum_{m,n\\geq0}\\frac{q^{m+2n}}{(aq^2;q^2)_m(bq^2;q^2)_n(cq^{2m+2n+1};q^2)_\\infty}$",
+      "id": "mixed-definition",
+      "lean_fragment": "wishpool_target_prop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e8f28d0c3ae07556ba80d444ae430b083029e5eb",
+  "reading": {
+    "en": {
+      "contribution": "Verify the finite representation used by the coefficient statements in this signed family.",
+      "credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+      "motivation": "The source compares formal power series for tripods after changing signs in their denominators.",
+      "statement": "For each choice of signs, the coefficients of the mixed-center signed tripod series are well defined by equation (3.6), independently of the truncation above each degree.",
+      "title": "The mixed-center signed tripod series"
+    },
+    "zh": {
+      "contribution": "核验该带符号级数的逐项定义及其有限表示。",
+      "credit": "本命题由 George E. Andrews 与 Mohamed El Bachraoui 提出。",
+      "motivation": "原文比较改变分母符号后的三叉分拆形式级数。",
+      "statement": "对每组符号，公式（3.6）定义了混合中心带符号三叉分拆级数的系数。结果与该次数之后的截断位置无关。",
+      "title": "混合中心带符号三叉分拆级数"
+    }
+  },
+  "repository": "lean4human/L4H-20270101-111616-6A09-TripodMixedDefinition",
+  "review_scope": {
+    "boundary_cases": "The leading degree is the first branch index plus twice the second. The first tower exponent is one more than twice the sum of the indices. With positive signs this is the double sum in Theorem 2.1.",
+    "correspondence": {
+      "conclusion": "For each choice of signs, the coefficients of the mixed-center signed tripod series are well defined by equation (3.6), independently of the truncation above each degree.",
+      "correspondence": "The leading degree is the first branch index plus twice the second. The first tower exponent is one more than twice the sum of the indices. With positive signs this is the double sum in Theorem 2.1.",
+      "definitions": "Use formal series over the integers, with $(u;q)_r=\\prod_{j=0}^{r-1}(1-uq^j)$ and the coefficientwise infinite version. All signs are in $\\{1,-1\\}$. The ordinary family is $F_{a,b,c}=\\sum_{m,n\\ge0}q^{m+n}/((aq;q)_m(bq;q)_n(cq^{m+n+1};q)_\\infty)$. The even and mixed families are obtained by replacing the denominator in this expression by $(aq^2;q^2)_m(bq^2;q^2)_n(cq^{2m+2n+1};q^2)_\\infty$ and the numerator by $q^{2m+2n}$ and $q^{m+2n}$, respectively.",
+      "hypotheses": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+      "reviewer": "site-review-fliBrbvwzWmVYIBNzupb1ydBSUNUdoeEFox7kK8D3oM",
+      "scope": "All quantifiers in the source passage are preserved, including lower bounds on degrees and parity restrictions.",
+      "source_statement": "For each choice of signs, the coefficients of the mixed-center signed tripod series are well defined by equation (3.6), independently of the truncation above each degree."
+    },
+    "dependencies": "The target imports Mathlib's integer formal power series. All infinite source expressions are read at each coefficient degree by a finite sum and product.",
+    "domains": "All degrees and summation indices are natural numbers. Signs are positive or negative one. Coefficients are integers.",
+    "nonvacuity": "The constant coefficient of each of the three signed families is one. The stated finite computations reproduce the first eight coefficients.",
+    "preparer": "site-publication-e8f28d0c3ae07556ba80d444ae430b083029e5eb",
+    "reviewer": "site-review-fliBrbvwzWmVYIBNzupb1ydBSUNUdoeEFox7kK8D3oM",
+    "source_sha256": "96abeef07d9edcea80b44266b7980794f13c329c24e59472cafa5ac66613c74c",
+    "target_digest": "d37cfe944303ea5ed70dfbc7d29a7e80ef69cff6f19dbea65c5044d37e768f77"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George E. Andrews",
+      "Mohamed El Bachraoui"
+    ],
+    "locator": "Section 3, page 9, equation (3.6)",
+    "path": "README.md",
+    "prior_credit": "This statement is due to George E. Andrews and Mohamed El Bachraoui.",
+    "revision": "e8f28d0c3ae07556ba80d444ae430b083029e5eb",
+    "sha256": "96abeef07d9edcea80b44266b7980794f13c329c24e59472cafa5ac66613c74c"
+  },
+  "source_digest": "96abeef07d9edcea80b44266b7980794f13c329c24e59472cafa5ac66613c74c",
+  "sources": {
+    "README.md": {
+      "sha256": "96abeef07d9edcea80b44266b7980794f13c329c24e59472cafa5ac66613c74c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators PowerSeries.WithPiTopology\n\nnoncomputable def tripodSourceInverse (sign : ℤ) (exponent : ℕ) : PowerSeries ℤ :=\n  PowerSeries.invOfUnit (1 - PowerSeries.C sign * PowerSeries.X ^ exponent) 1\n\nnoncomputable def tripodSourceSummand (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (p : ℕ × ℕ) : PowerSeries ℤ :=\n  (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * p.1 + rightWeight * p.2) *\n    (∏ j ∈ Finset.range p.1, tripodSourceInverse a (base * (j + 1))) *\n    (∏ j ∈ Finset.range p.2, tripodSourceInverse b (base * (j + 1))) *\n    (∏' j : ℕ, tripodSourceInverse c (base * (p.1 + p.2 + j) + 1))\n\nnoncomputable def tripodSourceSeries (base leftWeight rightWeight : ℕ) (a b c : ℤ) :\n    PowerSeries ℤ :=\n  ∑' p : ℕ × ℕ, tripodSourceSummand base leftWeight rightWeight a b c p\n/-- In degree t the inverse of 1 - sign * X^step contributes sign^(t/step)\nexactly when step divides t. All steps used below are positive. -/\nnoncomputable def tripodGeometric (sign : ℤ) (step : ℕ) : PowerSeries ℤ :=\n  PowerSeries.mk fun t => if step ∣ t then sign ^ (t / step) else 0\n\n/-- Truncate the formal series past the requested degree. base is the\nside-factor spacing; leftWeight and rightWeight govern the leading monomial. -/\nnoncomputable def tripodTrunc (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : PowerSeries ℤ :=\n  ∑ m ∈ Finset.range (degree + 1), ∑ n ∈ Finset.range (degree + 1),\n    (PowerSeries.X : PowerSeries ℤ) ^ (leftWeight * m + rightWeight * n) *\n    (∏ j ∈ Finset.range m, tripodGeometric a (base * (j + 1))) *\n    (∏ j ∈ Finset.range n, tripodGeometric b (base * (j + 1))) *\n    (∏ j ∈ Finset.range (degree + 1), tripodGeometric c (base * (m + n + j) + 1))\n\nnoncomputable def tripodCoeff (base leftWeight rightWeight : ℕ) (a b c : ℤ)\n    (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree (tripodTrunc base leftWeight rightWeight a b c degree)\n\nnoncomputable def tripodWeightedCoeff (base leftWeight rightWeight productStep : ℕ)\n    (a b c : ℤ) (degree : ℕ) : ℤ :=\n  PowerSeries.coeff degree\n    ((∏ j ∈ Finset.range (degree + 1),\n      (1 - (PowerSeries.X : PowerSeries ℤ) ^ (productStep * (j + 1)))) *\n      tripodTrunc base leftWeight rightWeight a b c degree)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (a b c : ℤ), (a = 1 ∨ a = -1) → (b = 1 ∨ b = -1) → (c = 1 ∨ c = -1) →\n    ∀ (n cutoff : ℕ), n ≤ cutoff →\n      (tripodSourceSeries 2 1 2 a b c).coeff n = (tripodTrunc 2 1 2 a b c cutoff).coeff n\n",
+    "state": "preparing",
+    "target_digest": "d37cfe944303ea5ed70dfbc7d29a7e80ef69cff6f19dbea65c5044d37e768f77"
+  },
+  "target_id": "proposition"
+}

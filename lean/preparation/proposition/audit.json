@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first distinguished entry has weight one times its index. At degree one the first-side index one contributes as well as the zero pair's tower.",
+      "clause": "mixed-definition",
+      "conclusion": "Every cutoff at least as large as the degree gives the same coefficient as the mixed source series.",
+      "definitions": "The finite coefficient extractor uses the corresponding side spacing, leading monomial weights and tower factors from the pinned displayed definition.",
+      "dependencies": "The source sum is locally finite in each degree and each omitted tower factor is a unit congruent to one at that degree.",
+      "hypotheses": "Signs lie in the two allowed integer values, and only coefficients at or below the finite cutoff are compared.",
+      "nonvacuity": "The stated sign choices can all be substituted in the integer series. The explicitly checked low-degree values give an instance of the intended domain.",
+      "quantifiers": "All eight sign triples and every requested coefficient of the mixed-center family.",
+      "scope_and_credit": "Andrews and El Bachraoui give this exact assertion in the frozen source. The stated coefficient comparison keeps the source's full degree range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e34dda64f70783444f87f2645b268a5670c26f9fd1862e99200bcc887b3577f",
+  "repository": "lean4human/L4H-20270101-111616-6A09-TripodMixedDefinition",
+  "reviewer_operation": "site-review-fliBrbvwzWmVYIBNzupb1ydBSUNUdoeEFox7kK8D3oM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned source proposition concerns all eight sign triples and every requested coefficient of the mixed-center family. Every cutoff at least as large as the degree gives the same coefficient as the mixed source series. The first distinguished entry has weight one times its index. At degree one the first-side index one contributes as well as the zero pair's tower. The Lean clause preserves those restrictions and makes the corresponding assertion on integer coefficients.",
+  "source_digest": "96abeef07d9edcea80b44266b7980794f13c329c24e59472cafa5ac66613c74c",
+  "target_id": "proposition"
+}
